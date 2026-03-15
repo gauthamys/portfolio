@@ -7,6 +7,6 @@ export default defineConfig({
   // Update 'base' to match your repo name (e.g. '/portfolio-new')
   // If your repo IS username.github.io, remove the 'base' line entirely
   site: 'https://gauthamys.github.io',
-  base: '/portfolio-new',
+  base: '/portfolio',
   integrations: [tailwind(), mdx()],
 });
