@@ -1,0 +1,42 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const navLinks = [
+  { href: `${base}/`,         label: 'Home'     },
+  { href: `${base}/about`,    label: 'About'    },
+  { href: `${base}/projects`, label: 'Projects' },
+  { href: `${base}/blog`,     label: 'Blog'     },
+];
+const currentPath = Astro.url.pathname;
+---
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-colors duration-300">
+  <nav class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href={`${base}/`} class="font-bold text-lg tracking-tight text-white hover:text-accent transition-colors">
+      Gautham
+    </a>
+    <ul class="flex items-center gap-6">
+      {navLinks.map(link => (
+        <li>
+          <a
+            href={link.href}
+            class={`text-sm font-medium transition-colors hover:text-accent ${
+              currentPath === link.href ? 'text-accent' : 'text-white/80'
+            }`}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header') as HTMLElement;
+  const maxScroll = 120;
+
+  window.addEventListener('scroll', () => {
+    const opacity = Math.min(window.scrollY / maxScroll, 1);
+    header.style.backgroundColor = `rgba(3, 7, 18, ${opacity * 0.85})`;
+    header.style.borderBottomColor = `rgba(255, 255, 255, ${opacity * 0.08})`;
+  }, { passive: true });
+</script>

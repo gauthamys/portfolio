@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPostCard from '../../components/BlogPostCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="Blog — Gautham" description="Writing on software, systems, and learning.">
+  <h1 class="text-4xl font-bold tracking-tight mb-4">Writing</h1>
+  <p class="text-gray-600 dark:text-gray-400 mb-10">Occasional posts on things I'm building or thinking about.</p>
+
+  <ul class="divide-y divide-gray-100 dark:divide-gray-800">
+    {posts.map(post => (
+      <BlogPostCard
+        title={post.data.title}
+        description={post.data.description}
+        date={post.data.date}
+        tags={post.data.tags}
+        slug={post.slug}
+      />
+    ))}
+  </ul>
+</BaseLayout>

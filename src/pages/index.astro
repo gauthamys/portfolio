@@ -1,0 +1,207 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const featuredProjects = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const recentPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <BaseHead
+      title="Gautham — Software Engineer"
+      description="Portfolio of Gautham, a software engineer building for the web."
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-gray-950 text-gray-100">
+    <Header />
+
+    <div class="relative flex-1">
+
+      <!-- Full-bleed video hero -->
+      <section id="hero-section" class="relative h-[80vh] overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-indigo-950 to-gray-900"></div>
+        <video
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          class="absolute left-0 w-full object-cover opacity-70"
+          style="top: -30%; height: 160%;"
+        >
+          <source src={`${base}/hero.mp4`} type="video/mp4" />
+        </video>
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-gray-950 to-transparent pointer-events-none"></div>
+
+        <div class="absolute inset-0 flex items-center justify-center z-10">
+          <div class="max-w-4xl mx-auto w-full px-6 text-center -mt-24">
+            <h1 class="text-5xl sm:text-6xl font-bold tracking-tight mb-6 text-white">
+              Gautham's Space
+            </h1>
+            <p class="text-lg text-gray-200 max-w-md mb-10 mx-auto">
+              Software engineer focused on building clean, fast, and useful products.
+              I write about web development, systems, and whatever I'm learning.
+            </p>
+            <div class="flex gap-8 flex-wrap justify-center">
+              <a href={`${base}/projects`} class="group inline-flex items-center gap-2 text-white underline underline-offset-4 decoration-white/40 hover:decoration-accent hover:text-accent transition-colors font-medium">
+                View Projects
+                <span class="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
+              </a>
+              <a href={`${base}/about`} class="group inline-flex items-center gap-2 text-white underline underline-offset-4 decoration-white/40 hover:decoration-accent hover:text-accent transition-colors font-medium">
+                About Me
+                <span class="transition-transform duration-200 group-hover:translate-x-1.5">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page content -->
+      <div class="max-w-5xl mx-auto w-full px-4 py-12">
+        <div class="flex gap-16 items-start">
+
+          <!-- Left: career timeline -->
+          <div class="w-56 shrink-0">
+            <h2 class="text-2xl font-bold mb-6">Career</h2>
+            <div class="relative">
+              <div class="absolute left-[5px] top-1.5 bottom-1.5 border-l-2 border-dashed border-white/25"></div>
+              <div class="space-y-8">
+                <div class="flex gap-5 items-start">
+                  <div class="relative shrink-0 mt-[3px]">
+                    <div class="w-3 h-3 rounded-full bg-accent"></div>
+                    <div class="absolute inset-0 w-3 h-3 rounded-full bg-accent animate-ping opacity-40"></div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-white/40 tracking-widest font-mono">2025 – 2025</span>
+                    <p class="text-white font-semibold mt-0.5">SDE Internship</p>
+                    <p class="text-white/50 text-sm mt-0.5">Amazon</p>
+                  </div>
+                </div>
+                <div class="flex gap-5 items-start">
+                  <div class="relative shrink-0 mt-[3px]">
+                    <div class="w-3 h-3 rounded-full bg-accent"></div>
+                    <div class="absolute inset-0 w-3 h-3 rounded-full bg-accent animate-ping opacity-40"></div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-white/40 tracking-widest font-mono">2025 – 2025</span>
+                    <p class="text-white font-semibold mt-0.5">Masters In Computer Science</p>
+                    <p class="text-white/50 text-sm mt-0.5">University of Illinois Chicago</p>
+                  </div>
+                </div>
+                <div class="flex gap-5 items-start">
+                  <div class="relative shrink-0 mt-[3px]">
+                    <div class="w-3 h-3 rounded-full bg-accent"></div>
+                    <div class="absolute inset-0 w-3 h-3 rounded-full bg-accent animate-ping opacity-40"></div>
+                  </div>
+                  <div>
+                    <span class="text-xs text-white/40 tracking-widest font-mono">2023 – 2024</span>
+                    <p class="text-white font-semibold mt-0.5">Software Engineer</p>
+                    <p class="text-white/50 text-sm mt-0.5">IDFC FIRST Bank</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-5 items-start">
+                  <div class="w-3 h-3 rounded-full bg-white/25 border border-white/40 shrink-0 mt-[3px]"></div>
+                  <div>
+                    <span class="text-xs text-white/40 tracking-widest font-mono">2022 – 2023</span>
+                    <p class="text-white/80 font-semibold mt-0.5"> DevOps Internship </p>
+                    <p class="text-white/50 text-sm mt-0.5">Opslyft</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-5 items-start">
+                  <div class="w-3 h-3 rounded-full bg-white/25 border border-white/40 shrink-0 mt-[3px]"></div>
+                  <div>
+                    <span class="text-xs text-white/40 tracking-widest font-mono">2019 – 2020</span>
+                    <p class="text-white/80 font-semibold mt-0.5">IoT Internship</p>
+                    <p class="text-white/50 text-sm mt-0.5">Kurtle Tech</p>
+                  </div>
+                </div>
+
+                <div class="flex gap-5 items-start">
+                  <div class="w-3 h-3 rounded-full bg-white/25 border border-white/40 shrink-0 mt-[3px]"></div>
+                  <div>
+                    <span class="text-xs text-white/40 tracking-widest font-mono">2019 – 2023</span>
+                    <p class="text-white/80 font-semibold mt-0.5">B.S. Computer Science</p>
+                    <p class="text-white/50 text-sm mt-0.5">PES University</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: projects + posts -->
+          <div class="flex-1 min-w-0">
+
+            {featuredProjects.length > 0 && (
+              <section class="mb-16">
+                <h2 class="text-2xl font-bold mb-6">Featured Projects</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  {featuredProjects.map(p => (
+                    <ProjectCard
+                      title={p.data.title}
+                      description={p.data.description}
+                      tags={p.data.tags}
+                      github={p.data.github}
+                      live={p.data.live}
+                      slug={p.slug}
+                    />
+                  ))}
+                </div>
+                <a href={`${base}/projects`} class="inline-block mt-4 text-sm text-accent hover:underline">All projects →</a>
+              </section>
+            )}
+
+            {recentPosts.length > 0 && (
+              <section>
+                <h2 class="text-2xl font-bold mb-6">Recent Writing</h2>
+                <ul class="divide-y divide-gray-800">
+                  {recentPosts.map(post => (
+                    <li class="py-4">
+                      <a href={`${base}/blog/${post.slug}`} class="group flex justify-between items-baseline">
+                        <span class="font-medium group-hover:text-accent transition-colors">{post.data.title}</span>
+                        <span class="text-sm text-gray-400 ml-4 shrink-0">
+                          {post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href={`${base}/blog`} class="inline-block mt-4 text-sm text-accent hover:underline">All posts →</a>
+              </section>
+            )}
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Footer />
+  </body>
+</html>
+
+<script>
+  const video = document.getElementById('hero-video') as HTMLVideoElement | null;
+  const section = document.getElementById('hero-section');
+
+  if (video && section) {
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY < section.offsetHeight) {
+        video.style.transform = `translateY(${scrollY * 0.3}px)`;
+      }
+    }, { passive: true });
+  }
+</script>
